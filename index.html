@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <aside class="intro">
+      <h1>Student registration</h1>
+      <p>Fill in your details to create your student account. It takes about two minutes.</p>
+      <p class="intro-note">You will need an email address you check often and a mobile number we can reach you on.</p>
+    </aside>
+
+    <section class="panel" aria-live="polite">
+      <form id="regForm" novalidate>
+        <div class="field">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required>
+          <p class="error" id="name-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+          <p class="error" id="email-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="mobile">Mobile number</label>
+          <div class="prefix-input">
+            <span class="prefix" aria-hidden="true">+91</span>
+            <input type="tel" id="mobile" name="mobile" inputmode="numeric" maxlength="10" autocomplete="tel-national" required>
+          </div>
+          <p class="hint">10 digits, without country code</p>
+          <p class="error" id="mobile-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="course">Course</label>
+          <select id="course" name="course" required>
+            <option value="">Select your course</option>
+            <option>B.Tech Computer Science</option>
+            <option>B.Tech Electronics</option>
+            <option>B.Tech Mechanical</option>
+            <option>B.Tech Civil</option>
+            <option>BCA</option>
+            <option>MCA</option>
+            <option>BBA</option>
+            <option>MBA</option>
+          </select>
+          <p class="error" id="course-error"></p>
+        </div>
+
+        <fieldset class="field" id="gender-field">
+          <legend>Gender</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="gender" value="Female"> Female</label>
+            <label class="choice"><input type="radio" name="gender" value="Male"> Male</label>
+            <label class="choice"><input type="radio" name="gender" value="Other"> Other</label>
+            <label class="choice"><input type="radio" name="gender" value="Prefer not to say"> Prefer not to say</label>
+          </div>
+          <p class="error" id="gender-error"></p>
+        </fieldset>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" autocomplete="new-password" required>
+          <ul class="rules" id="rules" aria-label="Password requirements">
+            <li data-rule="length">At least 8 characters</li>
+            <li data-rule="letter">One letter</li>
+            <li data-rule="number">One number</li>
+          </ul>
+          <p class="error" id="password-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="confirm">Confirm password</label>
+          <input type="password" id="confirm" name="confirm" autocomplete="new-password" required>
+          <p class="error" id="confirm-error"></p>
+        </div>
+
+        <button type="submit" class="submit" id="submitBtn">Register</button>
+        <p class="form-error" id="form-error" role="alert"></p>
+      </form>
+
+      <div class="success" id="success" hidden>
+        <div class="tick" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </div>
+        <h2>You are registered, <span id="successName"></span></h2>
+        <p>Your registration has been received. Here is what we saved:</p>
+        <dl class="summary">
+          <dt>Email</dt><dd id="sumEmail"></dd>
+          <dt>Mobile</dt><dd id="sumMobile"></dd>
+          <dt>Course</dt><dd id="sumCourse"></dd>
+        </dl>
+        <button type="button" class="secondary" id="resetBtn">Register another student</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
